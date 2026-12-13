@@ -1,0 +1,1 @@
+{"description":"AgentDesk — free agentic AI dashboard: task planner, multi-agent team simulator, routines, connectors, research briefs and approval queue.","devDependencies":{"vite":"^5.4.0"},"name":"agentdesk-dashboard","private":false,"scripts":{"build":"vite build","dev":"vite","preview":"vite preview"},"type":"module","version":"1.0.0"}
