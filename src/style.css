@@ -1,0 +1,20 @@
+:root{--bg:#f6f7fb;--surface:#fff;--text:#16181d;--muted:#5b6070;--border:#e2e5ee;--accent:#6c4cf1;--accent2:#00a3a3;--ok:#12805c;--warn:#b25e09}
+html[data-theme=dark]{--bg:#0e1016;--surface:#171a24;--text:#f2f3f8;--muted:#a7adc0;--border:#2a2f42;--accent:#9a82ff;--accent2:#2dd4d4}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
+.wrap{width:min(1560px,100% - clamp(24px,4vw,96px));margin:0 auto;padding:20px 0 56px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+h1{font-size:clamp(28px,4vw,44px);margin:8px 0}h2{margin:0 0 10px;font-size:20px}.sub{color:var(--muted);max-width:72ch}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+@media(max-width:1024px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.wrap{width:calc(100% - 24px)}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px;box-shadow:0 4px 20px rgba(0,0,0,.05)}
+.wide{grid-column:span 2}@media(max-width:1024px){.wide{grid-column:span 1}}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text);margin:6px 0 10px;font:inherit}
+button,.btn{display:inline-block;min-height:44px;padding:10px 16px;border:0;border-radius:10px;background:var(--accent);color:#fff;font-weight:650;cursor:pointer;text-decoration:none;margin:4px 6px 4px 0}
+button.ghost,.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+button.small{min-height:36px;padding:6px 12px}
+ul{margin:8px 0;padding-left:20px}li{margin:6px 0}.muted{color:var(--muted)}.pill{display:inline-block;padding:2px 10px;border-radius:999px;border:1px solid var(--border);font-size:12px;margin-right:6px}
+.log{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px;white-space:pre-wrap;min-height:90px;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border-top:1px solid var(--border);padding:10px 0}
+.price{font-size:28px;font-weight:800}footer{color:var(--muted);margin-top:28px;font-size:14px}
+details{margin-top:10px}summary{cursor:pointer;font-weight:650}
