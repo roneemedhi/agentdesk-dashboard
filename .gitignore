@@ -1,7 +1,10 @@
 node_modules/
 dist/
+build/
+.cache/
 .env
-.env.local
+.env.*
+!.env.example
 .DS_Store
 *.log
-.wrangler/
+coverage/

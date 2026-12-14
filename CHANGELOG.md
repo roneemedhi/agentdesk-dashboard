@@ -1,7 +1,6 @@
 # Changelog
 
-All notable changes to this project will be documented in this file.
+All notable changes to AgentDesk are documented here.
 
 ## [Unreleased]
-
-- Standardised repository structure, documentation, tests and live app links.
+- Repository standardisation: documentation, community files, CI and smoke tests.
