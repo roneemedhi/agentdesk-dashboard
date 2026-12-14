@@ -3,7 +3,7 @@
 > AgentDesk — Free agentic AI dashboard for planning, simulating and approving agent work (Free · Pro ₹499 enquiry)
 
 🚀 **Live Production App:** [Launch AgentDesk](https://agentdesk.productbyronee.me)
-🌐 **Full Executive Portfolio:** [productbyronee.me](https://productbyronee.me)
+🌐 **Full Executive Portfolio:** [productbyronee.me](https://agentdesk.productbyronee.me)
 
 ## Overview
 
@@ -41,3 +41,13 @@ Free dashboard. Pro enquiry ₹499 via the public Razorpay link in the app (exac
 ## Licence
 
 MIT — see `LICENSE`.
+
+## Repository Structure
+
+- Source code is organised in this repository (`src/` where applicable, otherwise the static site entry point).
+- `tests/` — smoke tests (`node tests/smoke.test.mjs`).
+- `.github/` — issue/pull-request templates, CODEOWNERS and CI workflow.
+
+## Contributing, Security and Changelog
+
+See [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), [SECURITY.md](SECURITY.md) and [CHANGELOG.md](CHANGELOG.md). Never commit secrets, API keys or personal information; use `.env.example` placeholders only.
