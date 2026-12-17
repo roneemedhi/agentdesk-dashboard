@@ -29,26 +29,18 @@ const agents = [
 ];
 
 document.querySelector('#app').innerHTML = `
-<div class="wrap">
+<nav class="floatnav"><a href="#top">🛰️ AgentDesk</a><a href="#planner">Planner</a><a href="#approvals">Approvals</a><a class="navcta" href="#pro">₹499 Pro</a></nav>
+<div class="wrap" id="top">
 <header class="hero">
   <div class="hero-copy"><span class="pill">Free</span><span class="pill">Agentic AI</span><span class="pill">No account needed</span>
-  <h1>🤖 AgentDesk</h1>
+  <h1>Agents in orbit.<br>You hold the keys.</h1>
   <p class="sub">Your free agentic AI dashboard: plan a goal into agent steps, simulate a multi-agent team, manage routines and connectors, build research briefs, and approve actions before anything happens. Runs locally — no accounts accessed, no limits bypassed.</p></div>
-  <div class="hero-art" aria-hidden="true"><svg viewBox="0 0 520 300" role="img" aria-label="Original illustration of agents orbiting a central desk">
-<defs><linearGradient id="adg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#00c2c2"/></linearGradient></defs>
-<circle cx="260" cy="150" r="118" fill="none" stroke="url(#adg)" stroke-width="2" stroke-dasharray="4 10" opacity=".65"/>
-<circle cx="260" cy="150" r="78" fill="none" stroke="url(#adg)" stroke-width="2" opacity=".35"/>
-<rect x="196" y="104" width="128" height="92" rx="18" fill="var(--surface)" stroke="url(#adg)" stroke-width="3"/>
-<rect x="216" y="126" width="88" height="10" rx="5" fill="url(#adg)"/><rect x="216" y="148" width="60" height="8" rx="4" fill="var(--muted)" opacity=".55"/><rect x="216" y="166" width="74" height="8" rx="4" fill="var(--muted)" opacity=".35"/>
-<circle cx="260" cy="86" r="17" fill="#2dd4d4"/><circle cx="378" cy="150" r="15" fill="#7c5cff"/><circle cx="260" cy="224" r="15" fill="#ffb454"/><circle cx="142" cy="150" r="15" fill="#ff7ab6"/>
-<path d="M260 103v1M361 150h-37M260 209v-13M157 150h39" stroke="url(#adg)" stroke-width="3" stroke-linecap="round"/>
-<g font-family="ui-monospace,monospace" font-size="13" fill="var(--muted)"><text x="228" y="58">PLAN</text><text x="392" y="155">RUN</text><text x="222" y="262">APPROVE</text><text x="72" y="155">RESEARCH</text></g>
-</svg></div>
+  <div class="orbit-stage" aria-label="Orbital mission control"><canvas id="orbitCanvas"></canvas><div class="orbit-hud"><span id="orbitStatus" role="status">Agents in orbit · tap one to brief it</span></div></div>
   <button class="ghost" id="theme">🌙 Dark / Light</button>
 </header>
 
 <div class="grid">
-<section class="card wide"><h2>🧭 Task Planner</h2>
+<section class="card wide" id="planner"><h2>🧭 Task Planner</h2>
 <label>Your goal</label><input id="goal" placeholder="e.g. Launch my app to 100 users this month" maxlength="160">
 <label>Timeframe</label><select id="tf"><option>Today</option><option selected>This week</option><option>This month</option></select>
 <button id="planBtn">Build agent plan</button><button class="ghost" id="shareBtn">Share plan on WhatsApp</button>
@@ -71,7 +63,7 @@ ${connectors.map(c => `<div class="row"><span><strong>${c[0]}</strong><br><span 
 <input id="researchQ" placeholder="Research question" maxlength="160">
 <button id="briefBtn">Build brief</button><div class="log" id="briefOut">Your brief outline will appear here.</div></section>
 
-<section class="card"><h2>✅ Approval Queue</h2><div id="approvalList"></div>
+<section class="card" id="approvals"><h2>✅ Approval Queue</h2><div id="approvalList"></div>
 <input id="approvalTitle" placeholder="Action awaiting approval" maxlength="120">
 <button id="addApproval">Add to queue</button>
 <p class="muted">Approving here only updates this dashboard. Nothing is sent or published.</p></section>
@@ -84,7 +76,7 @@ ${connectors.map(c => `<div class="row"><span><strong>${c[0]}</strong><br><span 
 <li>Schedule heavy builds 1–2 per day; protect job-search tasks first.</li>
 <li>Keep prompts short: goal, constraints, format, deadline.</li></ul></section>
 
-<section class="card pro-card"><h2>⭐ AgentDesk Pro</h2>
+<section class="card pro-card" id="pro"><h2>⭐ AgentDesk Pro</h2>
 <p><span class="price">₹499</span> <span class="muted">one-time enquiry</span></p>
 <ul><li>Custom agent workflow setup for your goals</li><li>Routine + approval system tailored to you</li><li>Manual activation after payment verification</li></ul>
 <a class="btn" href="${RAZORPAY}" target="_blank" rel="noopener">Pay ₹499 via Razorpay</a>
@@ -142,3 +134,59 @@ function renderApprovals() {
 function setApproval(id, status) { approvals = approvals.map(a => a.id === id ? { ...a, status } : a); store.set('approvals', approvals); renderApprovals(); }
 $('addApproval').onclick = () => { const t = $('approvalTitle').value.trim(); if (!t) return; approvals.push({ id: Date.now(), title: t, detail: 'Needs your yes', status: 'pending' }); store.set('approvals', approvals); $('approvalTitle').value = ''; renderApprovals(); };
 renderApprovals();
+
+// Orbital mission-control: agents orbit a task constellation (canvas, procedural)
+(function(){
+ const cv=document.getElementById('orbitCanvas');if(!cv)return;const ctx=cv.getContext('2d');
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const status=document.getElementById('orbitStatus');
+ const cols=['#2dd4d4','#9a82ff','#ffb454','#ff7ab6','#7ee787'];
+ let W=0,H=0,hover=-1,speedBoost=0,lastY=scrollY;
+ function size(){const r=cv.parentElement.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+ size();addEventListener('resize',size);
+ addEventListener('scroll',()=>{speedBoost=Math.min(2.4,Math.abs(scrollY-lastY)*.01);lastY=scrollY},{passive:true});
+ const stars=Array.from({length:90},(_,i)=>({x:(i*73%100)/100,y:(i*37%100)/100,r:.7+(i%3)*.6,ph:i}));
+ const tasks=Array.from({length:14},(_,i)=>({a:i/14*6.283,r:.30+((i*29)%10)/10*.16,ph:i*1.3}));
+ function agentPos(i,t){const cx=W/2,cy=H/2,R=Math.min(W,H)*(.30+i*.045),a=t*(.32-i*.035)+i*1.256;
+  return{x:cx+Math.cos(a)*R,y:cy+Math.sin(a)*R*.62,R,a}}
+ function pick(e){const r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top,t=performance.now()/1000;
+  for(let i=0;i<agents.length;i++){const p=agentPos(i,t);if(Math.hypot(mx-p.x,my-p.y)<34)return i}return -1}
+ cv.addEventListener('pointermove',e=>{hover=pick(e);cv.style.cursor=hover>=0?'pointer':'default';
+  if(status)status.textContent=hover>=0?agents[hover][0]+' — '+agents[hover][1]+' · tap to brief':'Agents in orbit · tap one to brief it'});
+ cv.addEventListener('click',e=>{const i=pick(e);if(i<0)return;
+  const goal=document.getElementById('goal');
+  if(goal&&!goal.value)goal.value='Ask the '+agents[i][0]+' to: ';
+  if(status)status.textContent=agents[i][0]+' briefed — finish the goal in the Task Planner below';
+  document.getElementById('planner')?.scrollIntoView({behavior:reduced?'auto':'smooth'})});
+ const t0=performance.now();let phase=0,prev=t0;
+ (function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-prev)/1000);prev=now;
+  speedBoost*=.96;if(!reduced)phase+=dt*(1+speedBoost);const t=phase;
+  const dark=document.documentElement.dataset.theme==='dark';
+  ctx.clearRect(0,0,W,H);
+  const bg=ctx.createRadialGradient(W/2,H/2,10,W/2,H/2,Math.max(W,H)*.7);
+  bg.addColorStop(0,dark?'#241a52':'#e6e0ff');bg.addColorStop(1,dark?'#0d0a1f':'#f4f2ff');
+  ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+  stars.forEach(s=>{ctx.globalAlpha=.35+.35*Math.sin(t*1.6+s.ph);ctx.beginPath();ctx.arc(s.x*W,s.y*H,s.r,0,6.29);ctx.fillStyle=dark?'#cfc6ff':'#6c4cf1';ctx.fill()});
+  ctx.globalAlpha=1;const cx=W/2,cy=H/2;
+  // orbit rings
+  agents.forEach((_,i)=>{const R=Math.min(W,H)*(.30+i*.045);ctx.beginPath();ctx.ellipse(cx,cy,R,R*.62,0,0,6.29);
+   ctx.strokeStyle=cols[i]+'55';ctx.lineWidth=1.6;ctx.setLineDash([4,9]);ctx.lineDashOffset=reduced?0:-t*22;ctx.stroke();ctx.setLineDash([])});
+  // task constellation + links to nearest agent
+  const pts=tasks.map(k=>{const R=Math.min(W,H)*k.r;return{x:cx+Math.cos(k.a+t*.07)*R,y:cy+Math.sin(k.a+t*.07)*R*.62}});
+  ctx.strokeStyle=dark?'rgba(154,130,255,.35)':'rgba(108,76,241,.3)';ctx.lineWidth=1;
+  pts.forEach((p,i)=>{const q=pts[(i+3)%pts.length];ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()});
+  pts.forEach((p,i)=>{ctx.beginPath();ctx.arc(p.x,p.y,3+Math.sin(t*2+i)*1.1,0,6.29);ctx.fillStyle=cols[i%5];ctx.fill()});
+  // central core (your desk / approval gate)
+  const pulse=reduced?0:Math.sin(t*2.2)*3;
+  ctx.beginPath();ctx.arc(cx,cy,34+pulse,0,6.29);ctx.fillStyle=dark?'#171233':'#ffffff';ctx.fill();
+  ctx.lineWidth=3;ctx.strokeStyle='#6c4cf1';ctx.stroke();
+  ctx.fillStyle=dark?'#f2f0ff':'#171233';ctx.font='850 12px system-ui';ctx.textAlign='center';
+  ctx.fillText('YOU',cx,cy-2);ctx.font='700 9px ui-monospace,monospace';ctx.fillText('APPROVE',cx,cy+12);
+  // agents
+  agents.forEach((a,i)=>{const p=agentPos(i,t);
+   ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(p.x,p.y);ctx.strokeStyle=cols[i]+'66';ctx.lineWidth=i===hover?2.6:1.2;ctx.stroke();
+   ctx.beginPath();ctx.arc(p.x,p.y,i===hover?25:20,0,6.29);ctx.fillStyle=cols[i];ctx.fill();
+   ctx.beginPath();ctx.arc(p.x-6,p.y-7,6,0,6.29);ctx.fillStyle='rgba(255,255,255,.55)';ctx.fill();
+   ctx.fillStyle=dark?'#f2f0ff':'#171233';ctx.font='800 12px system-ui';ctx.fillText(a[0],p.x,p.y+38)});
+ })(t0);
+})();

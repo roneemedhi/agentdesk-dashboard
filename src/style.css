@@ -33,3 +33,20 @@ details{margin-top:10px}summary{cursor:pointer;font-weight:700}
 
 :focus-visible{outline:3px solid var(--focus,#f59e0b);outline-offset:3px;border-radius:6px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* 3D immersive: orbital mission control */
+h1{font-size:clamp(3rem,6.5vw,5.9rem)}
+.floatnav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:60;display:flex;gap:4px;align-items:center;padding:8px 10px;border-radius:999px;background:color-mix(in srgb,var(--surface) 86%,transparent);backdrop-filter:blur(14px);box-shadow:var(--shadow);border:1px solid var(--border);white-space:nowrap}
+.floatnav a{color:var(--text);text-decoration:none;font-weight:750;padding:9px 14px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.floatnav .navcta{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
+.wrap{padding-top:clamp(84px,10vw,120px)}
+header.hero{border-radius:36px;padding:clamp(28px,5vw,64px)}
+.orbit-stage{position:relative;height:min(58vh,520px);min-height:380px;border-radius:28px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--border)}
+.orbit-stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.orbit-hud{position:absolute;left:12px;right:12px;bottom:12px;display:flex;justify-content:center;pointer-events:none}
+.orbit-hud span{background:color-mix(in srgb,var(--surface) 88%,transparent);color:var(--text);border:1px solid var(--border);border-radius:999px;padding:9px 16px;font-weight:750;backdrop-filter:blur(8px);text-align:center}
+.grid{gap:24px;margin-top:clamp(28px,4vw,52px)}
+.card{border-radius:26px;transform-style:preserve-3d}
+.card:hover{transform:translateY(-6px) rotateX(1.6deg) rotateY(-1.6deg)}
+section{scroll-margin-top:96px}
+@media(max-width:640px){.orbit-stage{min-height:340px}.floatnav{max-width:calc(100vw - 16px);overflow-x:auto}}
