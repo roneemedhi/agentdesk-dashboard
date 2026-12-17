@@ -30,10 +30,20 @@ const agents = [
 
 document.querySelector('#app').innerHTML = `
 <div class="wrap">
-<header>
-  <div><span class="pill">Free</span><span class="pill">Agentic AI</span><span class="pill">No account needed</span>
+<header class="hero">
+  <div class="hero-copy"><span class="pill">Free</span><span class="pill">Agentic AI</span><span class="pill">No account needed</span>
   <h1>🤖 AgentDesk</h1>
   <p class="sub">Your free agentic AI dashboard: plan a goal into agent steps, simulate a multi-agent team, manage routines and connectors, build research briefs, and approve actions before anything happens. Runs locally — no accounts accessed, no limits bypassed.</p></div>
+  <div class="hero-art" aria-hidden="true"><svg viewBox="0 0 520 300" role="img" aria-label="Original illustration of agents orbiting a central desk">
+<defs><linearGradient id="adg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#00c2c2"/></linearGradient></defs>
+<circle cx="260" cy="150" r="118" fill="none" stroke="url(#adg)" stroke-width="2" stroke-dasharray="4 10" opacity=".65"/>
+<circle cx="260" cy="150" r="78" fill="none" stroke="url(#adg)" stroke-width="2" opacity=".35"/>
+<rect x="196" y="104" width="128" height="92" rx="18" fill="var(--surface)" stroke="url(#adg)" stroke-width="3"/>
+<rect x="216" y="126" width="88" height="10" rx="5" fill="url(#adg)"/><rect x="216" y="148" width="60" height="8" rx="4" fill="var(--muted)" opacity=".55"/><rect x="216" y="166" width="74" height="8" rx="4" fill="var(--muted)" opacity=".35"/>
+<circle cx="260" cy="86" r="17" fill="#2dd4d4"/><circle cx="378" cy="150" r="15" fill="#7c5cff"/><circle cx="260" cy="224" r="15" fill="#ffb454"/><circle cx="142" cy="150" r="15" fill="#ff7ab6"/>
+<path d="M260 103v1M361 150h-37M260 209v-13M157 150h39" stroke="url(#adg)" stroke-width="3" stroke-linecap="round"/>
+<g font-family="ui-monospace,monospace" font-size="13" fill="var(--muted)"><text x="228" y="58">PLAN</text><text x="392" y="155">RUN</text><text x="222" y="262">APPROVE</text><text x="72" y="155">RESEARCH</text></g>
+</svg></div>
   <button class="ghost" id="theme">🌙 Dark / Light</button>
 </header>
 
@@ -74,7 +84,7 @@ ${connectors.map(c => `<div class="row"><span><strong>${c[0]}</strong><br><span 
 <li>Schedule heavy builds 1–2 per day; protect job-search tasks first.</li>
 <li>Keep prompts short: goal, constraints, format, deadline.</li></ul></section>
 
-<section class="card"><h2>⭐ AgentDesk Pro</h2>
+<section class="card pro-card"><h2>⭐ AgentDesk Pro</h2>
 <p><span class="price">₹499</span> <span class="muted">one-time enquiry</span></p>
 <ul><li>Custom agent workflow setup for your goals</li><li>Routine + approval system tailored to you</li><li>Manual activation after payment verification</li></ul>
 <a class="btn" href="${RAZORPAY}" target="_blank" rel="noopener">Pay ₹499 via Razorpay</a>
