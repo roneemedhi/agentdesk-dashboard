@@ -1,6 +1,8 @@
 import './style.css';
 
-const RAZORPAY = 'https://razorpay.me/@roneemedhilabs';
+const ENQUIRY_MAILTO = 'mailto:ronee@productbyronee.me?subject=Enquiry%3A%20AgentDesk%20Pro%2C%20%E2%82%B9499&body=Hello%20Ronee%2C%0A%0AI%20am%20enquiring%20about%20AgentDesk%2C%20Pro%2C%20listed%20at%20%E2%82%B9499.%0AApp%3A%20https%3A%2F%2Fagentdesk.productbyronee.me%0APlease%20share%20the%20scope%20and%20next%20steps.%20I%20understand%20online%20payments%20are%20currently%20unavailable%20in%20the%20app%20and%20no%20payment%20is%20being%20made%20through%20this%20enquiry.%0A%0AName%3A%0A';
+const LINKEDIN_URL = 'https://www.linkedin.com/in/roneemedhi';
+const PORTFOLIO_URL = 'https://productbyronee.me';
 const store = {
   get(k, d) { try { return JSON.parse(localStorage.getItem('agentdesk:' + k)) ?? d; } catch { return d; } },
   set(k, v) { localStorage.setItem('agentdesk:' + k, JSON.stringify(v)); }
@@ -19,7 +21,7 @@ let routines = store.get('routines', [
 const connectors = [
   ['Email', 'Read, draft, send with approval'], ['Calendar', 'Events, holds, reminders'],
   ['Files & Docs', 'Search and summarise your documents'], ['Chat', 'WhatsApp / Instagram / Threads drafts'],
-  ['Code & GitHub', 'Repos, issues, code backup'], ['Payments', 'Razorpay link, manual activation'],
+  ['Code & GitHub', 'Repos, issues, code backup'], ['Enquiries', 'Email, LinkedIn or portfolio contact'],
   ['Browser', 'Research and form filling with approval'], ['Social', 'Drafts only until you approve']
 ];
 const agents = [
@@ -29,7 +31,7 @@ const agents = [
 ];
 
 document.querySelector('#app').innerHTML = `
-<nav class="floatnav"><a href="#top">🛰️ AgentDesk</a><a href="#planner">Planner</a><a href="#approvals">Approvals</a><a class="navcta" href="#pro">₹499 Pro</a></nav>
+<nav class="floatnav"><a href="#top">🛰️ AgentDesk</a><a href="#planner">Planner</a><a href="#approvals">Approvals</a><a class="navcta" href="#pro">₹499 Pro enquiry</a></nav>
 <div class="wrap" id="top">
 <header class="hero">
   <div class="hero-copy"><span class="pill">Free</span><span class="pill">Agentic AI</span><span class="pill">No account needed</span>
@@ -76,15 +78,16 @@ ${connectors.map(c => `<div class="row"><span><strong>${c[0]}</strong><br><span 
 <li>Schedule heavy builds 1–2 per day; protect job-search tasks first.</li>
 <li>Keep prompts short: goal, constraints, format, deadline.</li></ul></section>
 
-<section class="card pro-card" id="pro"><h2>⭐ AgentDesk Pro</h2>
-<p><span class="price">₹499</span> <span class="muted">one-time enquiry</span></p>
-<ul><li>Custom agent workflow setup for your goals</li><li>Routine + approval system tailored to you</li><li>Manual activation after payment verification</li></ul>
-<a class="btn" href="${RAZORPAY}" target="_blank" rel="noopener">Pay ₹499 via Razorpay</a>
-<p class="muted">Enter exact amount ₹499 and note “AgentDesk Pro”. Activation is manual after verification. Free dashboard stays free.</p></section>
+<section class="card pro-card" id="pro"><h2>⭐ AgentDesk Pro, enquiry only</h2>
+<p><span class="price">₹499</span> <span class="muted">listed price, enquiry only</span></p>
+<ul><li>Custom agent workflow setup for your goals</li><li>Routine + approval system tailored to you</li><li>Scope and next steps confirmed by reply before anything is agreed</li></ul>
+<p>Online payments are currently unavailable in this app, so there is no payment button. To enquire about AgentDesk, Pro, listed at ₹499, contact Ronee first and wait for a reply before paying anything.</p>
+<p class="enquiry-options">Enquire: <a class="btn enquiry-cta" href="${ENQUIRY_MAILTO}">Email ronee@productbyronee.me</a> <a class="btn enquiry-cta" href="${LINKEDIN_URL}" target="_blank" rel="noopener noreferrer">LinkedIn</a> <a class="btn enquiry-cta" href="${PORTFOLIO_URL}" target="_blank" rel="noopener noreferrer">productbyronee.me</a></p>
+<p class="muted">Free dashboard stays free.</p></section>
 
 <section class="card"><h2>📋 Policies</h2>
 <details><summary>Privacy</summary><p class="muted">Data you type stays in your browser (local storage). No personal data is collected or shared by this page.</p></details>
-<details><summary>Terms & refunds</summary><p class="muted">Pro is a manual enquiry service. If we cannot deliver, contact us for a refund review. No earnings or follower growth is promised.</p></details>
+<details><summary>Terms</summary><p class="muted">Pro is an enquiry-only service. Scope, price and next steps are confirmed in writing before anything is agreed. No earnings or follower growth is promised.</p></details>
 <details><summary>Honest limits</summary><p class="muted">AgentDesk plans and simulates agent work. It does not reset or bypass any AI service's usage limits, and does not copy proprietary apps.</p></details>
 </section>
 </div>
