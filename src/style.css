@@ -32,6 +32,7 @@ ul{margin:8px 0;padding-left:20px}li{margin:7px 0}.muted{color:var(--muted)}
 details{margin-top:10px}summary{cursor:pointer;font-weight:700}
 
 :focus-visible{outline:3px solid var(--focus,#f59e0b);outline-offset:3px;border-radius:6px}
+#approvalList button:focus-visible{outline-color:var(--text);border-radius:999px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 /* 3D immersive: orbital mission control */
