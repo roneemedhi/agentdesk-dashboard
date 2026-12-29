@@ -130,7 +130,11 @@ function renderApprovals() {
   $('approvalList').innerHTML = approvals.length ? approvals.map(a =>
     `<div class="row"><span><strong>${esc(a.title)}</strong><br><span class="muted">${esc(a.detail)} · ${esc(a.status)}</span></span>
      ${a.status === 'pending' ? `<span><button class="small" data-ok="${a.id}">Approve</button><button class="small ghost" data-no="${a.id}">Reject</button></span>` : ''}</div>`).join('')
-    : '<p class="muted">Queue empty.</p>';
+    : `<p class="muted">The queue is empty. Add an action to decide whether it should go ahead.</p>
+       <div class="row">
+         <span><strong>Fictional example</strong><br>Send a launch email to subscribers</span>
+         <span><button class="small" disabled>Approve</button> <button class="small ghost" disabled>Reject</button></span>
+       </div>`;
   document.querySelectorAll('[data-ok]').forEach(b => b.onclick = () => setApproval(+b.dataset.ok, 'approved'));
   document.querySelectorAll('[data-no]').forEach(b => b.onclick = () => setApproval(+b.dataset.no, 'rejected'));
 }
