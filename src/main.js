@@ -37,7 +37,12 @@ document.querySelector('#app').innerHTML = `
   <div class="hero-copy"><span class="pill">Free</span><span class="pill">Agentic AI</span><span class="pill">No account needed</span>
   <h1>Agents in orbit.<br>You hold the keys.</h1>
   <p class="sub">Your free agentic AI dashboard: plan a goal into agent steps, simulate a multi-agent team, manage routines and connectors, build research briefs, and approve actions before anything happens. Runs locally — no accounts accessed, no limits bypassed.</p></div>
-  <div class="orbit-stage" aria-label="Orbital mission control"><canvas id="orbitCanvas"></canvas><div class="orbit-hud"><span id="orbitStatus" role="status">Agents in orbit · tap one to brief it</span></div></div>
+  <div class="orbit-stage" aria-label="Orbital mission control">
+    <canvas id="orbitCanvas">
+      ${agents.map(([name]) => `<button type="button">Brief ${name}</button>`).join('')}
+    </canvas>
+    <div class="orbit-hud"><span id="orbitStatus" role="status">Agents in orbit · tap one to brief it</span></div>
+  </div>
   <button class="ghost" id="theme">🌙 Dark / Light</button>
 </header>
 
@@ -156,15 +161,28 @@ renderApprovals();
  const tasks=Array.from({length:14},(_,i)=>({a:i/14*6.283,r:.30+((i*29)%10)/10*.16,ph:i*1.3}));
  function agentPos(i,t){const cx=W/2,cy=H/2,R=Math.min(W,H)*(.30+i*.045),a=t*(.32-i*.035)+i*1.256;
   return{x:cx+Math.cos(a)*R,y:cy+Math.sin(a)*R*.62,R,a}}
- function pick(e){const r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top,t=performance.now()/1000;
-  for(let i=0;i<agents.length;i++){const p=agentPos(i,t);if(Math.hypot(mx-p.x,my-p.y)<34)return i}return -1}
+ // Use the rendered phase so the announced role stays under the pointer, including with reduced motion.
+ function pick(e){const r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;
+  for(let i=0;i<agents.length;i++){const p=agentPos(i,phase);if(Math.hypot(mx-p.x,my-p.y)<34)return i}return -1}
  cv.addEventListener('pointermove',e=>{hover=pick(e);cv.style.cursor=hover>=0?'pointer':'default';
   if(status)status.textContent=hover>=0?agents[hover][0]+' — '+agents[hover][1]+' · tap to brief':'Agents in orbit · tap one to brief it'});
- cv.addEventListener('click',e=>{const i=pick(e);if(i<0)return;
+ function brief(i){
   const goal=document.getElementById('goal');
   if(goal&&!goal.value)goal.value='Ask the '+agents[i][0]+' to: ';
   if(status)status.textContent=agents[i][0]+' briefed — finish the goal in the Task Planner below';
-  document.getElementById('planner')?.scrollIntoView({behavior:reduced?'auto':'smooth'})});
+  document.getElementById('planner')?.scrollIntoView({behavior:reduced?'auto':'smooth'});
+ }
+ cv.addEventListener('click',e=>{
+  if(e.target!==cv)return;
+  const i=pick(e);
+  if(i>=0)brief(i);
+ });
+ // The canvas fallback buttons expose the five drawn roles to keyboards and assistive technology.
+ const buttons=cv.querySelectorAll('button');
+ buttons.forEach((button,i)=>button.addEventListener('click',()=>{
+  brief(i);
+  document.getElementById('goal')?.focus({preventScroll:true});
+ }));
  const t0=performance.now();let phase=0,prev=t0;
  (function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-prev)/1000);prev=now;
   speedBoost*=.96;if(!reduced)phase+=dt*(1+speedBoost);const t=phase;
@@ -190,9 +208,14 @@ renderApprovals();
   ctx.fillStyle=dark?'#f2f0ff':'#171233';ctx.font='850 12px system-ui';ctx.textAlign='center';
   ctx.fillText('YOU',cx,cy-2);ctx.font='700 9px ui-monospace,monospace';ctx.fillText('APPROVE',cx,cy+12);
   // agents
+  const focused=document.activeElement;
   agents.forEach((a,i)=>{const p=agentPos(i,t);
    ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(p.x,p.y);ctx.strokeStyle=cols[i]+'66';ctx.lineWidth=i===hover?2.6:1.2;ctx.stroke();
    ctx.beginPath();ctx.arc(p.x,p.y,i===hover?25:20,0,6.29);ctx.fillStyle=cols[i];ctx.fill();
+   if(buttons[i]===focused){
+    ctx.beginPath();ctx.arc(p.x,p.y,25,0,6.29);
+    ctx.strokeStyle=dark?'#fff':'#171233';ctx.lineWidth=3;ctx.stroke();
+   }
    ctx.beginPath();ctx.arc(p.x-6,p.y-7,6,0,6.29);ctx.fillStyle='rgba(255,255,255,.55)';ctx.fill();
    ctx.fillStyle=dark?'#f2f0ff':'#171233';ctx.font='800 12px system-ui';ctx.fillText(a[0],p.x,p.y+38)});
  })(t0);
