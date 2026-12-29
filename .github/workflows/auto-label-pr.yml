@@ -16,7 +16,7 @@ jobs:
       # Deliberately no actions/checkout: never check out or run
       # untrusted pull request code in a pull_request_target workflow.
       - name: Apply labels from author, title and changed paths
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const pr = context.payload.pull_request;
