@@ -47,6 +47,14 @@ flowchart LR
 
 In this demo the decision and result stay in your browser. Nothing is sent, published or charged.
 
+### Approval Queue examples
+
+These fictional examples show what a reviewer might check in the [Approval Queue](#how-approval-works).
+
+- **Email.** An agent drafts a launch announcement for everyone on a mailing list. Some recipients opted out. The reviewer rejects the send, so the draft stays private.
+- **Refund.** An agent proposes a refund for a delayed order. The amount exceeds the team's approval limit. The reviewer edits the action to request a manager's review, leaving the refund pending.
+- **Deployment.** An agent proposes deploying a fix during peak traffic. A restart could interrupt active sessions. The reviewer checks the rolling deployment plan and approves the release. The queue records the decision.
+
 ## Status
 
 Free dashboard, runs locally in your browser, no account needed. AgentDesk Pro is listed at ₹499, enquiry only, with no payment link in the app. Enquire via [productbyronee.me](https://productbyronee.me).
