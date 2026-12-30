@@ -9,9 +9,19 @@ Your agent can draft the message in seconds. The harder question is who says yes
 
 If this helps your work, a star helps other builders find it.
 
+[![CI](https://github.com/roneemedhi/agentdesk-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/roneemedhi/agentdesk-dashboard/actions/workflows/ci.yml)
+
 ![AgentDesk home screen, Agents in orbit, You hold the keys, with the agent team orbit diagram and approval navigation](docs/preview-desktop.jpg)
 
-![Phone preview](docs/preview-phone.jpg)
+![AgentDesk approval flow in three steps, open the live demo, pick a fictional approval, then approve, edit or reject it locally](docs/approval-flow.gif)
+
+![AgentDesk on a phone, Agents in orbit, You hold the keys, with Planner and Approvals navigation and the agent orbit diagram below](docs/preview-phone.jpg)
+
+## Try it in 60 seconds
+
+Open the [live demo](https://agentdesk.productbyronee.me). Pick a fictional approval from the queue. Approve it, edit it, or reject it, then read the decision the queue records.
+
+Nothing sends. The point is the human decision before anything leaves the system.
 
 ## Who it is for
 
@@ -54,6 +64,12 @@ These fictional examples show what a reviewer might check in the [Approval Queue
 - **Email.** An agent drafts a launch announcement for everyone on a mailing list. Some recipients opted out. The reviewer rejects the send, so the draft stays private.
 - **Refund.** An agent proposes a refund for a delayed order. The amount exceeds the team's approval limit. The reviewer edits the action to request a manager's review, leaving the refund pending.
 - **Deployment.** An agent proposes deploying a fix during peak traffic. A restart could interrupt active sessions. The reviewer checks the rolling deployment plan and approves the release. The queue records the decision.
+
+## More from this set
+
+[Awesome AI Product Tools](https://github.com/roneemedhi/awesome-ai-product-tools) is the catalogue of free live demos.
+
+[AI Feature ROI Calculator](https://github.com/roneemedhi/ai-feature-roi-calculator) puts an AI feature's cost and payback on one page before you build it.
 
 ## Status
 
