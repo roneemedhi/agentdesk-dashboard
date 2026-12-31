@@ -1,6 +1,5 @@
 import './style.css';
 import { capacityEstimate, nextId, sanitiseApprovals, sanitiseRoutines } from './logic.js';
-import { createWalkthrough } from './walkthrough.js';
 
 const ENQUIRY_MAILTO = 'mailto:ronee@productbyronee.me?subject=Enquiry%3A%20AgentDesk%20Pro%2C%20%E2%82%B9499&body=Hello%20Ronee%2C%0A%0AI%20am%20enquiring%20about%20AgentDesk%2C%20Pro%2C%20listed%20at%20%E2%82%B9499.%0AApp%3A%20https%3A%2F%2Fagentdesk.productbyronee.me%0APlease%20share%20the%20scope%20and%20next%20steps.%20I%20understand%20online%20payments%20are%20currently%20unavailable%20in%20the%20app%20and%20no%20payment%20is%20being%20made%20through%20this%20enquiry.%0A%0AName%3A%0A';
 const LINKEDIN_URL = 'https://www.linkedin.com/in/roneemedhi';
@@ -48,11 +47,6 @@ document.querySelector('#app').innerHTML = `
   <button class="ghost" id="theme" type="button" aria-pressed="false">🌙 Dark / Light</button>
 </header>
 
-<section class="walk" id="walkthrough" aria-labelledby="walkHeading">
-<h2 id="walkHeading">Agent workflow walkthrough</h2>
-<p class="muted">Fictional demo stations. Orbit the five agent roles and the approval gate, use the hotspots or guided tour, or read the same stations as a plain list. Nothing here sends or publishes.</p>
-<div id="walkMount"></div>
-</section>
 
 <div class="grid">
 <section class="card wide" id="planner"><h2>🧭 Task Planner</h2>
@@ -132,14 +126,6 @@ if (!['light', 'dark'].includes(document.documentElement.dataset.theme)) {
 syncThemeButton();
 $('theme').onclick = () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; store.set('theme', t); syncThemeButton(); };
 
-createWalkthrough($('walkMount'), [
-  { name: 'Researcher', body: 'Finds and checks sources before anyone drafts. Fictional demo station.' },
-  { name: 'Planner', body: 'Breaks the goal into steps with owners, deadlines and approval points.' },
-  { name: 'Writer', body: 'Drafts in your voice, but the draft stays a draft until you say yes.' },
-  { name: 'Reviewer', body: 'Checks facts, tone, privacy and risk, and flags anything external.' },
-  { name: 'You approve', body: 'The human gate. Approve, edit or reject locally, nothing is sent or published.' },
-  { name: 'Operator', body: 'Executes approved actions only, then reports the result back to you.' }
-], { core: 'YOU APPROVE' });
 
 function renderCapacity(raw) {
   const r = capacityEstimate(raw);
