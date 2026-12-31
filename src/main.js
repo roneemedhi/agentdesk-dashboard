@@ -1,4 +1,6 @@
 import './style.css';
+import { capacityEstimate, nextId, sanitiseApprovals, sanitiseRoutines } from './logic.js';
+import { createWalkthrough } from './walkthrough.js';
 
 const ENQUIRY_MAILTO = 'mailto:ronee@productbyronee.me?subject=Enquiry%3A%20AgentDesk%20Pro%2C%20%E2%82%B9499&body=Hello%20Ronee%2C%0A%0AI%20am%20enquiring%20about%20AgentDesk%2C%20Pro%2C%20listed%20at%20%E2%82%B9499.%0AApp%3A%20https%3A%2F%2Fagentdesk.productbyronee.me%0APlease%20share%20the%20scope%20and%20next%20steps.%20I%20understand%20online%20payments%20are%20currently%20unavailable%20in%20the%20app%20and%20no%20payment%20is%20being%20made%20through%20this%20enquiry.%0A%0AName%3A%0A';
 const LINKEDIN_URL = 'https://www.linkedin.com/in/roneemedhi';
@@ -9,11 +11,11 @@ const store = {
 };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-let approvals = store.get('approvals', [
+let approvals = sanitiseApprovals(store.get('approvals', null), [
   { id: 1, title: 'Send outreach email draft', detail: 'External send — needs your yes', status: 'pending' },
   { id: 2, title: 'Publish social post draft', detail: 'Public post — needs your yes', status: 'pending' }
 ]);
-let routines = store.get('routines', [
+let routines = sanitiseRoutines(store.get('routines', null), [
   { name: 'Morning brief', when: 'Daily 8:00am', on: true },
   { name: 'Inbox triage', when: 'Daily 6:30am', on: true },
   { name: 'Weekly review', when: 'Sunday 6:30pm', on: false }
@@ -43,23 +45,29 @@ document.querySelector('#app').innerHTML = `
     </canvas>
     <div class="orbit-hud"><span id="orbitStatus" role="status">Agents in orbit · tap one to brief it</span></div>
   </div>
-  <button class="ghost" id="theme">🌙 Dark / Light</button>
+  <button class="ghost" id="theme" type="button" aria-pressed="false">🌙 Dark / Light</button>
 </header>
+
+<section class="walk" id="walkthrough" aria-labelledby="walkHeading">
+<h2 id="walkHeading">Agent workflow walkthrough</h2>
+<p class="muted">Fictional demo stations. Orbit the five agent roles and the approval gate, use the hotspots or guided tour, or read the same stations as a plain list. Nothing here sends or publishes.</p>
+<div id="walkMount"></div>
+</section>
 
 <div class="grid">
 <section class="card wide" id="planner"><h2>🧭 Task Planner</h2>
-<label>Your goal</label><input id="goal" placeholder="e.g. Launch my app to 100 users this month" maxlength="160">
-<label>Timeframe</label><select id="tf"><option>Today</option><option selected>This week</option><option>This month</option></select>
+<label for="goal">Your goal</label><input id="goal" placeholder="e.g. Launch my app to 100 users this month" maxlength="160">
+<label for="tf">Timeframe</label><select id="tf"><option>Today</option><option selected>This week</option><option>This month</option></select>
 <button id="planBtn">Build agent plan</button><button class="ghost" id="shareBtn">Share plan on WhatsApp</button>
-<div class="log" id="planOut">Your step-by-step agent plan will appear here.</div></section>
+<div class="log" id="planOut" role="status" aria-live="polite">Your step-by-step agent plan will appear here.</div></section>
 
 <section class="card"><h2>👥 Multi-Agent Team</h2>
 ${agents.map(a => `<div class="row"><span><strong>${a[0]}</strong><br><span class="muted">${a[1]}</span></span><span class="pill">ready</span></div>`).join('')}
-<button id="simBtn">Simulate team run</button><div class="log" id="simOut">Simulation log will appear here.</div></section>
+<button id="simBtn">Simulate team run</button><div class="log" id="simOut" role="status" aria-live="polite">Simulation log will appear here.</div></section>
 
 <section class="card"><h2>⏰ Scheduled Routines</h2><div id="routineList"></div>
-<input id="routineName" placeholder="New routine name" maxlength="80">
-<select id="routineWhen"><option>Daily 8:00am</option><option>Daily 6:00pm</option><option>Weekly Monday 10:00am</option><option>Weekly Sunday 6:30pm</option></select>
+<label for="routineName">Routine name</label><input id="routineName" placeholder="New routine name" maxlength="80">
+<label for="routineWhen">When</label><select id="routineWhen"><option>Daily 8:00am</option><option>Daily 6:00pm</option><option>Weekly Monday 10:00am</option><option>Weekly Sunday 6:30pm</option></select>
 <button id="addRoutine">Add routine</button></section>
 
 <section class="card"><h2>🔌 Connectors Overview</h2>
@@ -67,11 +75,11 @@ ${connectors.map(c => `<div class="row"><span><strong>${c[0]}</strong><br><span 
 <p class="muted">AgentDesk never asks for passwords or keys. Connect services only inside the official app you trust.</p></section>
 
 <section class="card"><h2>🔎 Research Brief Builder</h2>
-<input id="researchQ" placeholder="Research question" maxlength="160">
-<button id="briefBtn">Build brief</button><div class="log" id="briefOut">Your brief outline will appear here.</div></section>
+<label for="researchQ">Research question</label><input id="researchQ" placeholder="Research question" maxlength="160">
+<button id="briefBtn">Build brief</button><div class="log" id="briefOut" role="status" aria-live="polite">Your brief outline will appear here.</div></section>
 
 <section class="card" id="approvals"><h2>✅ Approval Queue</h2><div id="approvalList"></div>
-<input id="approvalTitle" placeholder="Action awaiting approval" maxlength="120">
+<label for="approvalTitle">Action awaiting approval</label><input id="approvalTitle" placeholder="Action awaiting approval" maxlength="120">
 <button id="addApproval">Add to queue</button>
 <p class="muted">Approving here only updates this dashboard. Nothing is sent or published.</p></section>
 
@@ -90,6 +98,19 @@ ${connectors.map(c => `<div class="row"><span><strong>${c[0]}</strong><br><span 
 <p class="enquiry-options">Enquire: <a class="btn enquiry-cta" href="${ENQUIRY_MAILTO}">Email ronee@productbyronee.me</a> <a class="btn enquiry-cta" href="${LINKEDIN_URL}" target="_blank" rel="noopener noreferrer">LinkedIn</a> <a class="btn enquiry-cta" href="${PORTFOLIO_URL}" target="_blank" rel="noopener noreferrer">productbyronee.me</a></p>
 <p class="muted">Free dashboard stays free.</p></section>
 
+<section class="card" id="capacity"><h2>🧮 Approval capacity</h2>
+<p class="muted">How much human review time does your queue need, at about 6 minutes per action? Numbers are kept between 0 and 1,000,000, and anything outside that range is explained, never hidden.</p>
+<label for="capacityActions">Actions awaiting approval</label>
+<input id="capacityActions" type="number" inputmode="numeric" min="0" max="1000000" step="1" value="12">
+<button id="capacityBtn" type="button">Estimate review time</button>
+<div class="edge-examples" role="group" aria-label="Try edge cases">
+<button type="button" class="ghost" data-edge="-50">Try −50</button>
+<button type="button" class="ghost" data-edge="0">Try 0</button>
+<button type="button" class="ghost" data-edge="1000000">Try 1,000,000</button>
+<button type="button" class="ghost" data-edge="999999999">Try 999,999,999</button>
+</div>
+<div class="log" id="capacityOut" role="status" aria-live="polite"></div></section>
+
 <section class="card"><h2>📋 Policies</h2>
 <details><summary>Privacy</summary><p class="muted">Data you type stays in your browser (local storage). No personal data is collected or shared by this page.</p></details>
 <details><summary>Terms</summary><p class="muted">Pro is an enquiry-only service. Scope, price and next steps are confirmed in writing before anything is agreed. No earnings or follower growth is promised.</p></details>
@@ -100,9 +121,34 @@ ${connectors.map(c => `<div class="row"><span><strong>${c[0]}</strong><br><span 
 </div>`;
 
 const $ = id => document.getElementById(id);
-const theme = store.get('theme', matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-document.documentElement.dataset.theme = theme;
-$('theme').onclick = () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; store.set('theme', t); };
+function syncThemeButton() {
+  const dark = document.documentElement.dataset.theme === 'dark';
+  $('theme').setAttribute('aria-pressed', String(dark));
+  $('theme').textContent = dark ? '☀️ Light' : '🌙 Dark';
+}
+if (!['light', 'dark'].includes(document.documentElement.dataset.theme)) {
+  document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+syncThemeButton();
+$('theme').onclick = () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; store.set('theme', t); syncThemeButton(); };
+
+createWalkthrough($('walkMount'), [
+  { name: 'Researcher', body: 'Finds and checks sources before anyone drafts. Fictional demo station.' },
+  { name: 'Planner', body: 'Breaks the goal into steps with owners, deadlines and approval points.' },
+  { name: 'Writer', body: 'Drafts in your voice, but the draft stays a draft until you say yes.' },
+  { name: 'Reviewer', body: 'Checks facts, tone, privacy and risk, and flags anything external.' },
+  { name: 'You approve', body: 'The human gate. Approve, edit or reject locally, nothing is sent or published.' },
+  { name: 'Operator', body: 'Executes approved actions only, then reports the result back to you.' }
+], { core: 'YOU APPROVE' });
+
+function renderCapacity(raw) {
+  const r = capacityEstimate(raw);
+  $('capacityActions').value = String(r.actions);
+  $('capacityOut').textContent = [r.message, r.summary].filter(Boolean).join('\n');
+}
+$('capacityBtn').onclick = () => renderCapacity($('capacityActions').value);
+document.querySelectorAll('[data-edge]').forEach((b) => { b.onclick = () => renderCapacity(b.dataset.edge); });
+renderCapacity($('capacityActions').value);
 
 function buildPlan() {
   const goal = $('goal').value.trim() || 'your goal';
@@ -144,7 +190,7 @@ function renderApprovals() {
   document.querySelectorAll('[data-no]').forEach(b => b.onclick = () => setApproval(+b.dataset.no, 'rejected'));
 }
 function setApproval(id, status) { approvals = approvals.map(a => a.id === id ? { ...a, status } : a); store.set('approvals', approvals); renderApprovals(); }
-$('addApproval').onclick = () => { const t = $('approvalTitle').value.trim(); if (!t) return; approvals.push({ id: Date.now(), title: t, detail: 'Needs your yes', status: 'pending' }); store.set('approvals', approvals); $('approvalTitle').value = ''; renderApprovals(); };
+$('addApproval').onclick = () => { const t = $('approvalTitle').value.trim(); if (!t) return; approvals.push({ id: nextId(approvals), title: t, detail: 'Needs your yes', status: 'pending' }); store.set('approvals', approvals); $('approvalTitle').value = ''; renderApprovals(); };
 renderApprovals();
 
 // Orbital mission-control: agents orbit a task constellation (canvas, procedural)
