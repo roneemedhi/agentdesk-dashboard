@@ -2,6 +2,16 @@
 
 All notable changes to AgentDesk are documented here.
 
+## [1.1.0] - 2026-12-31
+
+### Added
+- Approval capacity estimator clamping numbers to 0 to 1,000,000 with plain explanations and illustrated edge cases.
+- Pre-paint external theme script, WCAG AA light and dark tokens, 48px controls, equal-height cards and CSP, edge-case and contrast tests.
+
+### Fixed
+- Inline styles and the inline JSON-LD block removed for the live CSP, footer styling moved to CSS with the footer text unchanged.
+- Stored approvals and routines are repaired instead of trusted, and approval ids can no longer collide.
+
 ## [1.0.0] - 2026-12-26
 
 ### Added

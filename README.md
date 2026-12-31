@@ -35,6 +35,7 @@ Founders, product leaders and operators who want to plan agent work, see how a s
 - **Research Brief Builder:** turn a question into sources to check, an outline and a deliverable checklist.
 - **Routines and Connectors:** list daily or weekly routine templates and catalogue the connector types you use, with status you set yourself.
 - **Share your plan:** copy the plan summary or share it on WhatsApp when you choose to.
+- **Approval capacity:** estimate human review time for a queue, with numbers kept between 0 and 1,000,000 and edge cases explained in plain language.
 
 ## What to try first
 
@@ -92,7 +93,7 @@ npm run build
 
 ## Tech stack
 
-Vite, vanilla JavaScript and CSS. Responsive, dark and light themes. Deployed on Cloudflare Pages at agentdesk.productbyronee.me.
+Vite, vanilla JavaScript and CSS. Responsive, WCAG AA dark and light themes set before first paint from your saved choice or system preference, external scripts only under the live CSP. Tests: `npm test`. Deployed on Cloudflare Pages at agentdesk.productbyronee.me.
 
 ## Contributor start here
 
